@@ -18,9 +18,9 @@ use Radebatz\OpenApi\Verifier\OpenApiVerifier;
  * $client = new Client(['handler' => $stack]);
  * ```
  */
-final class OpenApiVerifierMiddleware
+class OpenApiVerifierMiddleware
 {
-    public function __construct(private readonly OpenApiVerifier $verifier)
+    public function __construct(protected readonly OpenApiVerifier $verifier)
     {
     }
 

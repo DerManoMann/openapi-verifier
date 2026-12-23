@@ -19,9 +19,9 @@ use Radebatz\OpenApi\Verifier\ExampleRecorder;
  *
  * @implements PipeInterface<Specification>
  */
-final class RecordedExamples implements PipeInterface
+class RecordedExamples implements PipeInterface
 {
-    public function __construct(private readonly string $directory)
+    public function __construct(protected readonly string $directory)
     {
     }
 
@@ -58,14 +58,14 @@ final class RecordedExamples implements PipeInterface
         return Group::Augment;
     }
 
-    private function isJson(OA\MediaType $mediaType): bool
+    protected function isJson(OA\MediaType $mediaType): bool
     {
         $type = strtolower((string) $mediaType->mediaType);
 
         return 'application/json' === $type || str_ends_with($type, '+json');
     }
 
-    private function hasExample(OA\MediaType $mediaType): bool
+    protected function hasExample(OA\MediaType $mediaType): bool
     {
         return Undefined::UNDEFINED !== $mediaType->example
             || [] !== ($mediaType->examples ?? [])

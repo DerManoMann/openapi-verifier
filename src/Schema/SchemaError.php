@@ -5,7 +5,7 @@ namespace Radebatz\OpenApi\Verifier\Schema;
 /**
  * One way the data failed its schema.
  */
-final class SchemaError
+class SchemaError
 {
     /**
      * @param string $pointer JSON pointer to the failing part of the data, `''` for the whole of it

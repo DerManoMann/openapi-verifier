@@ -13,11 +13,11 @@ use Radebatz\OpenApi\Verifier\OpenApiVerifier;
  * Throws `OpenApiSchemaMismatchException` on a mismatch, which is not a PSR-18 client exception:
  * the request was sent, the response just does not match.
  */
-final class OpenApiVerifyingClient implements ClientInterface
+class OpenApiVerifyingClient implements ClientInterface
 {
     public function __construct(
-        private readonly ClientInterface $client,
-        private readonly OpenApiVerifier $verifier,
+        protected readonly ClientInterface $client,
+        protected readonly OpenApiVerifier $verifier,
     ) {
     }
 
