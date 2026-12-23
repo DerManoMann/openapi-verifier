@@ -173,6 +173,9 @@ final class OpenApiVerifierTest extends TestCase
 
             public ?\stdClass $schema = null;
 
+            /**
+             * @return SchemaError[]
+             */
             public function validate(mixed $data, \stdClass $schema, string $openApiVersion): array
             {
                 $this->version = $openApiVersion;
