@@ -11,13 +11,13 @@ use Opis\JsonSchema\Validator;
  *
  * OpenAPI 3.0 schemas are translated to 2020-12 first.
  */
-final class OpisSchemaValidator implements SchemaValidator
+class OpisSchemaValidator implements SchemaValidator
 {
-    private readonly Validator $validator;
+    protected readonly Validator $validator;
 
-    private readonly ErrorFormatter $formatter;
+    protected readonly ErrorFormatter $formatter;
 
-    private readonly OpenApi30Translator $translator;
+    protected readonly OpenApi30Translator $translator;
 
     public function __construct(int $maxErrors = 100)
     {
@@ -44,7 +44,7 @@ final class OpisSchemaValidator implements SchemaValidator
      *
      * @return list<SchemaError>
      */
-    private function leaves(ValidationError $error): array
+    protected function leaves(ValidationError $error): array
     {
         if ([] === $error->subErrors()) {
             $path = $error->data()->fullPath();

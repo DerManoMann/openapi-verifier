@@ -11,7 +11,7 @@ namespace Radebatz\OpenApi\Verifier\Schema;
  *
  * Only boolean values are rewritten, so a property that happens to be named `nullable` is not.
  */
-final class OpenApi30Translator
+class OpenApi30Translator
 {
     /**
      * Whether schemas from a document of this OpenAPI version need translating.
@@ -41,7 +41,7 @@ final class OpenApi30Translator
         return $translated;
     }
 
-    private function translateNode(mixed $node): mixed
+    protected function translateNode(mixed $node): mixed
     {
         if (is_array($node)) {
             return array_map($this->translateNode(...), $node);

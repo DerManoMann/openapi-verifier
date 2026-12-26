@@ -15,14 +15,14 @@ use Radebatz\OpenApi\Verifier\OpenApiVerifier;
  * Throws `OpenApiSchemaMismatchException` on a mismatch. `$onMismatch` is called first, which lets a
  * test case turn the mismatch into a failure of its own.
  */
-final class OpenApiVerifierMiddleware implements MiddlewareInterface
+class OpenApiVerifierMiddleware implements MiddlewareInterface
 {
     /**
      * @param (\Closure(OpenApiSchemaMismatchException, ResponseInterface): void)|null $onMismatch
      */
     public function __construct(
-        private readonly OpenApiVerifier $verifier,
-        private readonly ?\Closure $onMismatch = null,
+        protected readonly OpenApiVerifier $verifier,
+        protected readonly ?\Closure $onMismatch = null,
     ) {
     }
 

@@ -17,16 +17,16 @@ use Symfony\Component\HttpFoundation\Response;
  * Laravel is not PSR-15, so the request and response are converted to PSR-7 first. The route's
  * uri is passed as the path template, since Laravel has already matched it.
  */
-final class OpenApiVerifierMiddleware
+class OpenApiVerifierMiddleware
 {
-    private readonly PsrHttpFactory $psrHttpFactory;
+    protected readonly PsrHttpFactory $psrHttpFactory;
 
     /**
      * @param (\Closure(OpenApiSchemaMismatchException, ResponseInterface): void)|null $onMismatch
      */
     public function __construct(
-        private readonly OpenApiVerifier $verifier,
-        private readonly ?\Closure $onMismatch = null,
+        protected readonly OpenApiVerifier $verifier,
+        protected readonly ?\Closure $onMismatch = null,
     ) {
         $psr17Factory = new Psr17Factory();
         $this->psrHttpFactory = new PsrHttpFactory($psr17Factory, $psr17Factory, $psr17Factory, $psr17Factory);

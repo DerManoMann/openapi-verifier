@@ -13,9 +13,9 @@ final class AbstractOpenApiResponseVerifierTest extends TestCase
     use AbstractOpenApiResponseVerifier;
     use VerifiesOpenApi;
 
-    protected string $appRoot;
+    private string $appRoot;
 
-    protected ?string $tmpDir = null;
+    private ?string $tmpDir = null;
 
     protected function tearDown(): void
     {

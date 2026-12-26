@@ -12,7 +12,7 @@ namespace Radebatz\OpenApi\Verifier;
  * Before writing, the value at each JSON pointer in `$scrub` is replaced with `$placeholder`. A
  * `*` segment matches every key or index, so `/items/*\/email` covers each item of a list.
  */
-final class ExampleRecorder
+class ExampleRecorder
 {
     /** The directory to record into; recording is off when it is not set. */
     public const ENV_EXAMPLES = 'OPENAPI_VERIFIER_EXAMPLES';
@@ -24,9 +24,9 @@ final class ExampleRecorder
      * @param list<string> $scrub JSON pointers whose values are replaced before writing
      */
     public function __construct(
-        private readonly string $directory,
-        private readonly array $scrub = [],
-        private readonly mixed $placeholder = '***',
+        protected readonly string $directory,
+        protected readonly array $scrub = [],
+        protected readonly mixed $placeholder = '***',
     ) {
     }
 
@@ -72,7 +72,7 @@ final class ExampleRecorder
     /**
      * @param list<string> $segments the pointer's segments, still escaped
      */
-    private function scrubbed(mixed $data, array $segments): mixed
+    protected function scrubbed(mixed $data, array $segments): mixed
     {
         if ([] === $segments) {
             return $this->placeholder;

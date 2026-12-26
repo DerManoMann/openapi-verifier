@@ -352,7 +352,7 @@ or `default` gets none, and a response whose media type already has an `example`
 * `Adapters\Slim\OpenApiVerifierMiddleware` and `Adapters\PSR17Middleware` are removed. The
   [PSR-15 middleware](#psr-15-middleware) replaces the first.
 * The Slim adapter's `registerOpenApiVerifier()` requires an `App`.
-* The Laravel middleware is `final` and takes an `OpenApiVerifier` in its constructor.
+* The Laravel middleware takes an `OpenApiVerifier` in its constructor.
 * The Slim verifier can be registered before or after the routing middleware.
 
 ## License

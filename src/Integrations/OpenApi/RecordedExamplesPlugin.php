@@ -16,7 +16,7 @@ use OpenApi\Utils\Pipeline;
  * $builder->withPlugins([RecordedExamplesPlugin::class => ['directory' => 'tests/examples']]);
  * ```
  */
-final class RecordedExamplesPlugin implements PluginInterface
+class RecordedExamplesPlugin implements PluginInterface
 {
     public function configure(Hooks $hooks, array $config): void
     {

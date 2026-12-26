@@ -1,0 +1,11 @@
+# Which changes run the test workflows. A change that does not match is text
+# only, and their jobs are skipped.
+#
+# Read by .github/workflows/changes.yml, through dorny/paths-filter with
+# `predicate-quantifier: some-with-excludes`.
+
+# Everything except Markdown and the docs.
+code:
+  - '**'
+  - '!**/*.md'
+  - '!docs/**'

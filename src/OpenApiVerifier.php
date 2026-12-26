@@ -12,18 +12,18 @@ use Radebatz\OpenApi\Verifier\Schema\SchemaValidator;
  *
  * Needs no test case and no framework, so anything that sees a request and its response can use it.
  */
-final class OpenApiVerifier
+class OpenApiVerifier
 {
-    private readonly SchemaValidator $schemaValidator;
+    protected readonly SchemaValidator $schemaValidator;
 
-    private readonly ?ExampleRecorder $exampleRecorder;
+    protected readonly ?ExampleRecorder $exampleRecorder;
 
     /**
      * @param ExampleRecorder|null $exampleRecorder records each verified body; by default the one
      *                                              `OPENAPI_VERIFIER_EXAMPLES` asks for, if any
      */
     public function __construct(
-        private readonly OpenApiSpecificationLoader $specificationLoader,
+        protected readonly OpenApiSpecificationLoader $specificationLoader,
         ?SchemaValidator $schemaValidator = null,
         ?ExampleRecorder $exampleRecorder = null,
     ) {
@@ -107,7 +107,7 @@ final class OpenApiVerifier
     /**
      * Whether the content type is JSON, or missing, in which case the body is taken to be JSON.
      */
-    private function claimsJson(?string $contentType): bool
+    protected function claimsJson(?string $contentType): bool
     {
         $type = strtolower(trim(explode(';', (string) $contentType)[0]));
 
